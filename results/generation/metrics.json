@@ -1,0 +1,101 @@
+{
+  "generator": "qwen3:8b",
+  "judges": [
+    "llama3.1:8b",
+    "qwen3:8b"
+  ],
+  "retrieval": "hybrid_rerank",
+  "k_context": 4,
+  "temperature": 0,
+  "n": {
+    "main": 69,
+    "abstention": 20,
+    "english": 15
+  },
+  "citas_con_cita_pct": 100.0,
+  "citas_subconjunto_recuperadas_pct": 100.0,
+  "citas_receta_origen_pct": 94.2,
+  "citas_receta_origen_si_en_contexto_pct": 97.0,
+  "receta_origen_en_contexto_pct": 97.1,
+  "abstencion_correcta_pct": 100.0,
+  "abstencion_correcta_fuera_dominio_pct": 100.0,
+  "abstencion_correcta_plato_ausente_pct": 100.0,
+  "falsas_abstenciones_pct": 1.4,
+  "abstenciones_parciales_pct": 2.9,
+  "ingles_cita_receta_origen_pct": 53.3,
+  "ingles_receta_origen_en_contexto_pct": 53.3,
+  "ingles_abstenciones_pct": 40.0,
+  "idioma_correcto_pct": 100.0,
+  "idioma_correcto_ingles_pct": 100.0,
+  "idioma_correcto_espanol_pct": 100.0,
+  "cobertura_documental_pct": 98.6,
+  "tiempo_recuperacion_s": {
+    "mediana": 0.58,
+    "p90": 0.65
+  },
+  "tiempo_generacion_s": {
+    "mediana": 1.64,
+    "p90": 5.41
+  },
+  "tiempo_total_s": {
+    "mediana": 2.23,
+    "p90": 6.01
+  },
+  "humano": {
+    "n": 30,
+    "fidelidad_pct": 66.7,
+    "relevancia_pct": 100.0
+  },
+  "jueces": {
+    "llama3.1:8b": {
+      "n": 30,
+      "json_valido_pct": 100.0,
+      "fidelidad_pct": 20.0,
+      "fidelidad_verificada_pct": 20.0,
+      "relevancia_pct": 96.7,
+      "acuerdo_faithful": {
+        "n": 30,
+        "coinciden": 8,
+        "acuerdo_pct": 26.7,
+        "kappa": -0.222
+      },
+      "acuerdo_faithful_verified": {
+        "n": 30,
+        "coinciden": 10,
+        "acuerdo_pct": 33.3,
+        "kappa": -0.111
+      },
+      "acuerdo_relevant": {
+        "n": 30,
+        "coinciden": 29,
+        "acuerdo_pct": 96.7,
+        "kappa": 0.0
+      }
+    },
+    "qwen3:8b": {
+      "n": 30,
+      "json_valido_pct": 100.0,
+      "fidelidad_pct": 60.0,
+      "fidelidad_verificada_pct": 60.0,
+      "relevancia_pct": 90.0,
+      "acuerdo_faithful": {
+        "n": 30,
+        "coinciden": 20,
+        "acuerdo_pct": 66.7,
+        "kappa": 0.286
+      },
+      "acuerdo_faithful_verified": {
+        "n": 30,
+        "coinciden": 20,
+        "acuerdo_pct": 66.7,
+        "kappa": 0.286
+      },
+      "acuerdo_relevant": {
+        "n": 30,
+        "coinciden": 27,
+        "acuerdo_pct": 90.0,
+        "kappa": 0.0
+      }
+    }
+  }
+}

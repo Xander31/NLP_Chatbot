@@ -1,0 +1,20 @@
+{
+  "max_seq_length": 512,
+  "words_median": 228.0,
+  "words_p90": 338.0,
+  "tokens_median": 356.0,
+  "tokens_p90": 518.0,
+  "tokens_max": 781,
+  "tokens_per_word": 1.5570048115946948,
+  "truncated_pct": 10.872964768650538,
+  "truncated_pct_at_512": 10.872964768650538,
+  "model": "intfloat/multilingual-e5-base",
+  "n_chunks": 21742,
+  "dim": 768,
+  "batch_size": 64,
+  "dtype": "float16",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "encode_seconds": 121.2,
+  "peak_vram_gb": 1.39,
+  "hnsw_overlap_top10": 0.97
+}

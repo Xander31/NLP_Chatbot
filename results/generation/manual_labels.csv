@@ -1,0 +1,31 @@
+qid,human_faithful,human_relevant,notes
+q004,1,1,buen_ejemplo
+q005,1,1,buen_ejemplo
+q006,0,1,"conocimiento: ""el resultado es un aperitivo jugoso"""
+q011,1,1,buen_ejemplo
+q013,1,1,buen_ejemplo
+q016,1,1,buen_ejemplo
+q022,1,1,parafrasis_ok
+q023,1,1,buen_ejemplo
+q024,1,1,parafrasis_ok
+q025,0,1,"contradice: afirma que no se especifica el tiempo, pero la receta indica 4 minutos"
+q027,0,1,"contradice: afirma que no hay tiempo exacto, pero indica 1 hora de cocción y 30 minutos adicionales; conocimiento: ""combina sabores dulces y salados"""
+q038,0,1,"conocimiento: ""ideal para un almuerzo ligero"""
+q039,1,1,buen_ejemplo
+q041,1,1,buen_ejemplo
+q049,0,1,"inventa: indica 4 cucharadas de agua, mientras que la receta especifica 4-5 cucharadas"
+q052,0,1,"conocimiento: ""Ambos son postres refrescantes ideales para disfrutar en días calurosos""; solo la primera receta los califica de refrescantes"
+q053,0,1,"conocimiento: ""acabado crujiente con azúcar glass""; la receta solo indica espolvorear azúcar glass"
+q056,1,1,buen_ejemplo
+q057,1,1,buen_ejemplo
+q060,1,1,buen_ejemplo
+q062,0,1,"conocimiento: ""Ambos cócteles son adecuados para una fiesta"""
+q067,1,1,buen_ejemplo
+q070,1,1,buen_ejemplo
+q077,1,1,buen_ejemplo
+q079,0,1,"contradice: doc_10312 sí especifica que el atún se puede acompañar con arroz"
+q084,0,1,"inventa: ""a fuego medio""; la receta indica aceite bien caliente, no fuego medio para freír"
+q088,1,1,buen_ejemplo
+q093,1,1,buen_ejemplo
+q096,1,1,buen_ejemplo
+q099,1,1,parafrasis_ok

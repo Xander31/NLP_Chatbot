@@ -1,0 +1,15 @@
+{"qid": "en_q028", "source_qid": "q028", "query_type": "busqueda", "query": "vegan brown rice cakes filled with arugula, mushrooms and hummus", "relevant_ids": ["doc_07056"]}
+{"qid": "en_q005", "source_qid": "q005", "query_type": "busqueda", "query": "runny omelette with criadillas, brains and white wine", "relevant_ids": ["doc_07315"]}
+{"qid": "en_q067", "source_qid": "q067", "query_type": "busqueda", "query": "mandarin pudding with sponge biscuits soaked in milk and liqueur", "relevant_ids": ["doc_12434"]}
+{"qid": "en_q031", "source_qid": "q031", "query_type": "ingredientes", "query": "What can I make with wild asparagus, carnaroli rice and parmesan for a creamy dish?", "relevant_ids": ["doc_03040"]}
+{"qid": "en_q027", "source_qid": "q027", "query_type": "ingredientes", "query": "What stew can I make with beef, pancetta, raisins and port for a sweet and savory dish?", "relevant_ids": ["doc_05095"]}
+{"qid": "en_q069", "source_qid": "q069", "query_type": "ingredientes", "query": "What recipe can I prepare with grated carrot, cream and sautéed onion?", "relevant_ids": ["doc_07197"]}
+{"qid": "en_q023", "source_qid": "q023", "query_type": "duda", "query": "How do I make the orange, ginger and persimmon detox juice if it turns out too thick?", "relevant_ids": ["doc_05232"]}
+{"qid": "en_q090", "source_qid": "q090", "query_type": "duda", "query": "How long do I bake the apple pie with jam and little pieces of butter at 350 degrees?", "relevant_ids": ["doc_13088"]}
+{"qid": "en_q013", "source_qid": "q013", "query_type": "duda", "query": "How do I cook the egg inside the bread with a hole and mashed avocado?", "relevant_ids": ["doc_07165"]}
+{"qid": "en_q073", "source_qid": "q073", "query_type": "restriccion", "query": "I'm looking for a homemade sandwich with toasted bread, homemade peanut butter and banana slices", "relevant_ids": ["doc_01052"]}
+{"qid": "en_q085", "source_qid": "q085", "query_type": "restriccion", "query": "I'm looking for a refreshing cocktail of large prawns with mayonnaise, red onion and a spicy touch", "relevant_ids": ["doc_08680"]}
+{"qid": "en_q063", "source_qid": "q063", "query_type": "restriccion", "query": "I'm looking for a creamy mash with ham, parmesan and eggs baked au gratin in the oven", "relevant_ids": ["doc_17503"]}
+{"qid": "en_q019", "source_qid": "q019", "query_type": "compra", "query": "What ingredients do I need to make scrambled eggs with curry and ginger for four people?", "relevant_ids": ["doc_07224"]}
+{"qid": "en_q070", "source_qid": "q070", "query_type": "compra", "query": "What ingredients do I need to make a dish of anchovies sautéed in cider with onion and garlic?", "relevant_ids": ["doc_10627"]}
+{"qid": "en_q041", "source_qid": "q041", "query_type": "compra", "query": "What ingredients do I need to make Thai rolls filled with vegetables with spring roll wrappers and soy sauce?", "relevant_ids": ["doc_02583"]}

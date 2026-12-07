@@ -1,0 +1,6 @@
+query_type,consultas,"TF-IDF (tf bruta, Hito 1)",TF-IDF ltc,BM25 (Hito 1),Densa e5-base,Densa bge-m3,Híbrida RRF (BM25 + densa),Híbrida + re-ranking
+busqueda,17,0.765,0.765,1.0,1.0,0.941,1.0,1.0
+compra,12,0.917,0.917,1.0,1.0,0.917,1.0,1.0
+duda,14,0.643,0.643,0.857,0.786,0.857,0.929,1.0
+ingredientes,12,0.833,0.833,0.917,0.833,0.833,0.833,1.0
+restriccion,14,0.714,0.714,0.857,0.786,0.929,0.929,0.929

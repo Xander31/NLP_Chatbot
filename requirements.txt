@@ -15,6 +15,15 @@ bm25s>=0.2
 # Consultas de prueba (llamadas a Ollama en local)
 requests
 
+# --- Hito 2: RAG (mismas librerías que RAG_and_DSPy_students.ipynb, S0) -------
+# PyTorch se instala ANTES y aparte, con CUDA 12.8 (la RTX 5060 es Blackwell, sm_120):
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+sentence-transformers>=4.1   # bi-encoder (bge-m3, e5) y cross-encoder (bge-reranker-v2-m3)
+chromadb>=1.0                # base de datos vectorial (configuration={"hnsw": {"space": "cosine"}})
+ollama>=0.5                  # cliente del servidor Ollama de la UC3M
+pydantic>=2                  # salidas estructuradas del LLM como juez
+langdetect                   # requisito de idioma
 # Notebooks
 ipykernel
 matplotlib

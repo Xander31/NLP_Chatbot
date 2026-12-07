@@ -1,0 +1,20 @@
+{
+  "max_seq_length": 1024,
+  "words_median": 227.0,
+  "words_p90": 337.0,
+  "tokens_median": 354.0,
+  "tokens_p90": 516.0,
+  "tokens_max": 779,
+  "tokens_per_word": 1.555050499311742,
+  "truncated_pct": 0.0,
+  "truncated_pct_at_512": 10.449820623677674,
+  "model": "BAAI/bge-m3",
+  "n_chunks": 21742,
+  "dim": 1024,
+  "batch_size": 16,
+  "dtype": "float16",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "encode_seconds": 373.4,
+  "peak_vram_gb": 2.59,
+  "hnsw_overlap_top10": 0.99
+}
