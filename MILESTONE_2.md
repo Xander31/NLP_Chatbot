@@ -33,6 +33,14 @@ La densa sola no supera a BM25 en las 69 consultas, que comparten el 68 % de sus
 
 **LLM como juez.** El grupo etiquetó las 30 respuestas antes de ver los veredictos. `llama3.1:8b` coincide en 8/30 (κ = −0,22) y marca como no respaldados ingredientes literales de la receta. `qwen3:8b` coincide en 20/30 (κ = 0,29), pero se juzga a sí mismo. Reportamos la fidelidad manual.
 
+## Ejemplos de respuestas
+Salidas reales de [`results/generation/answers.jsonl`](results/generation/answers.jsonl), recortadas con «…».
+- **Acierto (q005).** *tortilla babosa de criadillas, sesos y vino blanco* → «La tortilla babosa de criadillas, sesos y vino blanco se prepara batiendo los huevos y mezclándolos con los sesos, criadillas y el tuétano [doc_07315]. El vino blanco se utiliza en la cocción de los sesos y criadillas [doc_07315]. …»
+- **En inglés (en_q023).** *How do I make the orange, ginger and persimmon detox juice if it turns out too thick?* → «If the orange, ginger, and persimmon detox juice turns out too thick, add a little water [doc_05232].» Responde en inglés a partir de una receta en español.
+- **Abstención (a11, plato ausente).** *¿Cómo se prepara el haggis escocés?* → «No tengo información sobre esto en las recetas disponibles.»
+- **Fallo de fidelidad (q027).** *¿Qué guiso puedo hacer con ternera, panceta, pasas y oporto para un plato dulce-salado?* → «Puedes hacer el original Ragou de ternera [doc_05095], que incluye ternera, panceta, pasas y oporto. La receta combina sabores dulces y salados. No especifica un tiempo exacto de cocción. …» Añade una valoración que no está en la receta y dice que no hay tiempo, cuando la receta indica 1 h más 30 min.
+- **Cita errónea (q061).** *arepa venezolana rellena de queso hecha en plancha* → «La arepa venezolana rellena de queso se cocina en plancha según la receta [doc_00059]. …» Cita «Arepas Rellenas de Queso», aunque la receta correcta (doc_02340) era la primera del contexto.
+
 ## Errores
 De las 69 consultas: 63 aciertos, 2 fallos de recuperación y 4 de generación.
 - **Recuperación:** q042 («setas», «cremosa») frente a una receta con «champiñones» y «nata». El sistema se abstiene correctamente. En inglés, los 7 fallos son de recuperación.
@@ -42,11 +50,21 @@ De las 69 consultas: 63 aciertos, 2 fallos de recuperación y 4 de generación.
 - Revisión manual del Hito 1 (sugerencia 4): ⟨el grupo indica cuántas consultas y cuáles revisó a mano⟩.
 
 ## Cómo reproducir
-`download.py` → `build_collection.py` → `preprocess.py` → `index_dense.py --model bge-m3` (y `e5-base`) → `evaluate.py` → `eval_generation.py` (necesita `UC3M_LLM_KEY`; las llamadas se guardan en caché). Más detalle en el README.
+Desde la raíz del repo, con el entorno activado (instalación en el README):
+```bash
+python src/download.py
+python src/build_collection.py
+python src/preprocess.py --n-process 4
+python src/index_dense.py --model bge-m3
+python src/index_dense.py --model e5-base
+python src/evaluate.py
+python src/eval_generation.py
+```
+`index_dense.py` usa la GPU si la hay. Sin índices densos, `evaluate.py --sparse-only` calcula solo TF-IDF y BM25. `eval_generation.py` necesita la variable `UC3M_LLM_KEY` y reutiliza las respuestas guardadas en `results/generation/llm_cache.jsonl`. Para hacer una pregunta suelta al chatbot: `python src/rag.py "pregunta"`.
 
-## Siguiente paso  falta
-⟨El grupo indica la extensión del Hito 3 (modelado de tópicos o LoRA) y su objetivo.⟩ Además: prohibir en el prompt los comentarios generales, permitir respuestas «la más cercana es…» en lugar de abstención total y expansión de consulta para sinónimos (q042).
+## Siguiente paso
+**Hito 3: sugerir temas relacionados.** Después de responder, el chatbot propondrá temas o preguntas parecidas («otras recetas de arroces», «postres sin horno») a partir de un modelo de tópicos. Usaremos LDA con gensim sobre `tokens.jsonl` y el diccionario del preprocesado, y lo compararemos con BERTopic sobre los embeddings de bge-m3. Lo evaluaremos con la coherencia de los tópicos (c_v) y revisando a mano si las sugerencias tienen sentido en una muestra de preguntas. Además, para el sistema actual: prohibir en el prompt los comentarios generales, permitir respuestas «la más cercana es…» en lugar de la abstención total y expandir las consultas con sinónimos (q042).
 
 ## Uso de herramientas de IA generativa
-- **Claude:** como ayuda para planificación, código, propuesta de las preguntas de abstención y en inglés, y redacción de este documento. El grupo revisó: la ejecución del código, revisión de resultados, etiquetado manual de las 30 respuestas y de las 584 candidatas… *por si quereis añadir algo más*⟩
+- **Claude:** como ayuda para planificación, código, propuesta de las preguntas de abstención y en inglés, y redacción de este documento. También buscó recetas competidoras para la revisión manual de las consultas del Hito 1; la decisión sobre cada consulta fue del grupo. El grupo revisó la ejecución del código y los resultados, y etiquetó a mano las 30 respuestas y las 584 candidatas.
 - **qwen3:8b y llama3.1:8b (UC3M):** generador y jueces.
