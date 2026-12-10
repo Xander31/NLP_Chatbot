@@ -2,7 +2,7 @@
 
 Fichero revisado: `data/queries_candidates.jsonl`.
 
-**Cómo se hizo:** Claude hizo una primera revisión de las 100 consultas, con el motivo de cada descarte, y el grupo revisó a mano muchas de ellas. Después se revisaron de nuevo todas las descartadas, leyendo la receta objetivo junto a cada receta competidora, y se recuperaron 4 que no eran ambiguas según los criterios de abajo.
+**Cómo se hizo:** Claude hizo una primera revisión de las 100 consultas, con el motivo de cada descarte. Después, los cuatro integrantes del grupo revisamos a mano las 100 consultas (q001–q100), tanto las 69 conservadas como las 31 descartadas. Después se revisaron de nuevo todas las descartadas, leyendo la receta objetivo junto a cada receta competidora, y se recuperaron 4 que no eran ambiguas según los criterios de abajo.
 
 **Resultado:** 31 consultas descartadas (`"discard": true`) y **69 conservadas**. No se ha modificado ninguna consulta (`query`) ni ninguna métrica; el único campo cambiado es `discard`.
 
